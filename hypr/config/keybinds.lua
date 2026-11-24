@@ -12,6 +12,8 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("kitty -e yazi"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("kitty --class impala -e impala"))
 hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("kitty --class wiremix -e wiremix"))
+hl.bind(mainMod .. " + X", hl.dsp.exit())
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("kitty -e nvim"))
 
 -- Window Focus, Position, Size --
 
