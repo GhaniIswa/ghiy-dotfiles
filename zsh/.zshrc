@@ -20,6 +20,8 @@ setopt hist_ignore_space
 
 ##
 export EDITOR="nvim"
+export PATH="$HOME/.cargo/bin:$PATH"
+unsetopt BEEP
 
 ##  zsh syntax conf
 typeset -A ZSH_HIGHLIGHT_STYLES
@@ -37,6 +39,4 @@ precmd() {
   }
 }
 
-## alias
-unsetopt BEEP
-setopt aliases
+
