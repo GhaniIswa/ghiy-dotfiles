@@ -27,7 +27,7 @@ hl.workspace_rule({
 hl.window_rule({ match = { class = "^(steam)$"}, center = true })
 hl.window_rule({ match = { class = "^(steam)$", title = "^(Friends List)$" }, float = true })
 hl.window_rule({ match = { class = "^(steam)$", title = "^(Launching\\.{3})$" }, float = true, center = true, workspace = gamingWorkspace })
-hl.window_rule({ match = { class = "^(steam_app.*)$"}, fullscreen = true, workspace = gamingWorkspace })
+hl.window_rule({ match = { class = "^(steam_app.*|gamescope)$"}, fullscreen = true, workspace = gamingWorkspace })
 
 hl.window_rule({ match = { title = "^(Skyrim Special Edition)$"}, fullscreen = true })
 hl.window_rule({ match = { class = "^(Terraria.bin.x86_64|RimWorldLinux|Minecraft.*|com.mojang.minecraft)$", title = "^(Minecraft.*)" }, fullscreen = true, workspace = gamingWorkspace })
@@ -86,7 +86,15 @@ hl.window_rule({
     class = "^(org.pulseaudio.pavucontrol|nwg-look)"
   },
   float = true,
-  size  = { 400, 400}
+  size  = { 600, 400}
+})
+
+hl.window_rule({
+  match = {
+    class = "^(nwg-displays)"
+  },
+  float = true,
+  size  = { 1020, 700}
 })
 
 -- Opacity Overrides
