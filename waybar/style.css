@@ -19,6 +19,7 @@ window#waybar {
 #pulseaudio,
 #custom-nowplaying,
 #power-profiles-daemon,
+#workspaces button,
 #tray,
 #tray > widget {
     background-color: transparent;
