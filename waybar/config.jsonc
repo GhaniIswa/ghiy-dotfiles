@@ -36,6 +36,7 @@
       "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({workspace=\"e-1\"})' ",
       "format": "{icon}",
       "sort-by": "id",
+      "tooltip": false,
       "format-icons": {
         "Windows": "W",
         "Gaming": "G",
