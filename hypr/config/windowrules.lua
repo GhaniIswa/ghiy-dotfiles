@@ -24,16 +24,13 @@ hl.workspace_rule({
   animation = "fade",
 })
 
+-- Steam
 hl.window_rule({ match = { class = "^(steam)$"}, center = true })
 hl.window_rule({ match = { class = "^(steam)$", title = "^(Friends List)$" }, float = true })
 hl.window_rule({ match = { class = "^(steam)$", title = "^(Launching\\.{3})$" }, float = true, center = true, workspace = gamingWorkspace })
-hl.window_rule({ match = { class = "^(steam_app.*|gamescope)$"}, fullscreen = true, workspace = gamingWorkspace })
+hl.window_rule({ match = { class = "^(gamescope)$"}, fullscreen = true, workspace = gamingWorkspace })
+hl.window_rule({ match = { class = "^(steam_app.*)"}, float = true })
 
-hl.window_rule({ match = { title = "^(Skyrim Special Edition)$"}, fullscreen = true })
-hl.window_rule({ match = { class = "^(Terraria.bin.x86_64|RimWorldLinux|Minecraft.*|com.mojang.minecraft)$", title = "^(Minecraft.*)" }, fullscreen = true, workspace = gamingWorkspace })
-hl.window_rule({ match = { class = "^(VirtualBox Machine|Vmware)$"}, fullscreen = true, workspace = windowsWorkspace })
-
--- Steam Dropdown Menu Workaround
 hl.window_rule({
 	match = {
 		float = true,
@@ -56,7 +53,16 @@ hl.window_rule({
 	center = true,
 })
 
--- Floating for Launcher
+-- Games
+hl.window_rule({ match = { class = "^(steam_app_faugus.*)$"},
+  fullscreen = true,
+  float = false,
+  workspace = gamingWorkspace
+})
+
+hl.window_rule({ match = { class = "^(Terraria.bin.x86_64|RimWorldLinux|Minecraft.*|com.mojang.minecraft)$"}, fullscreen = true, workspace = gamingWorkspace })
+hl.window_rule({ match = { class = "^(VirtualBox Machine|Vmware)$"}, fullscreen = true, workspace = windowsWorkspace })
+
 hl.window_rule({
   match     = { class = "^(org.prismlauncher.PrismLauncher)$"},
   float     = true,
@@ -81,6 +87,21 @@ hl.window_rule({
   size      = { 250, 150 },
 })
 
+-- Fix some dragging issues with XWayland
+hl.window_rule({
+  name  = "fix-xwayland-drags",
+  match = {
+    class      = "^(cstrike_linux64)$",
+    title      = "^$",
+    xwayland   = true,
+    float      = true,
+    fullscreen = false,
+    pin        = false,
+  },
+  no_focus = true,
+})
+
+-- Float stuff
 hl.window_rule({
   match = {
     class = "^(org.pulseaudio.pavucontrol|nwg-look)"
@@ -97,14 +118,17 @@ hl.window_rule({
   size  = { 1020, 700}
 })
 
--- Opacity Overrides
-local terminals = "^(kitty)$"
+hl.window_rule({
+  match = { class = "^(impala)$"},
+  float = true,
+  size = { 750, 550 }
+})
 
-hl.window_rule({ match = { class = terminals }, opacity = "1.0 override" })
-hl.window_rule({ match = { class = "^(mpv)$" }, opacity = "1.0 override" })
-
--- Float for tui from waybar
-hl.window_rule({ match = { class = "^(impala|wiremix|calcurse|music)$"}, float = true, size = { 630, 550 } })
+hl.window_rule({
+  match = { class = "^(wiremix)$"},
+  float = true,
+  size = { 630, 430 }
+})
 
 -- Float Common Modals
 local modalMatches = {
@@ -125,19 +149,10 @@ hl.window_rule({
   suppress_event = "maximize",
 })
 
--- Fix some dragging issues with XWayland
-hl.window_rule({
-  name  = "fix-xwayland-drags",
-  match = {
-    class      = "^(cstrike_linux64)$",
-    title      = "^$",
-    xwayland   = true,
-    float      = true,
-    fullscreen = false,
-    pin        = false,
-  },
-  no_focus = true,
-})
+-- Opacity Overrides
+local terminals = "^(kitty)$"
+hl.window_rule({ match = { class = terminals }, opacity = "1.0 override" })
+hl.window_rule({ match = { class = "^(mpv)$" }, opacity = "1.0 override" })
 
 -- Ignore Specific apps animation
 hl.layer_rule({
