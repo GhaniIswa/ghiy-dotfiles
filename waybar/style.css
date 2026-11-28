@@ -37,10 +37,12 @@ window#waybar {
 }
 
 #workspaces button {
+    min-width: 0;
+    min-height: 0;
     border: none;
     border-radius: 0;
     color: #ffffff;
-    padding: 0px 3px;
+    padding: 0px 7px;
 }
 
 #battery:hover,
