@@ -2,7 +2,7 @@
   "layer": "top",
   "position": "top",
   "spacing": 0,
-  "height": 27,
+  "height": 26,
   "margin-top": 14,
   "margin-left": 300,
   "margin-right": 300,
@@ -35,7 +35,6 @@
       "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({workspace=\"e+1\"})' ",
       "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({workspace=\"e-1\"})' ",
       "format": "{icon}",
-      "sort-by": "id",
       "tooltip": false,
       "format-icons": {
         "Windows": "W",
