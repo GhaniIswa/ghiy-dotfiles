@@ -1,0 +1,38 @@
+mouse = true
+peaks = "auto"
+char_set = "default"
+theme = "default"
+tab = "output"
+tabs = [ "output", "playback", "input", "recording", "configuration" ]
+max_volume_percent = 100.0
+enforce_max_volume = false
+lazy_capture = false
+
+[themes.default]
+default_device = { }
+default_stream = { }
+selector = { fg = "{{colors.primary.default.hex}}" }
+tab = { }
+tab_selected = { fg = "{{colors.primary.default.hex}}" }
+tab_marker = { fg = "{{colors.primary.default.hex}}" }
+list_more = { fg = "DarkGray" }
+node_title = { }
+node_target = { }
+volume = { }
+volume_empty = { fg = "DarkGray" }
+volume_filled = { fg = "{{colors.primary.default.hex}}" }
+meter_inactive = { fg = "DarkGray" }
+meter_active = { fg = "LightGreen" }
+meter_overload = { fg = "Red" }
+meter_center_inactive = { fg = "DarkGray" }
+meter_center_active = { fg = "LightGreen" }
+config_device = { }
+config_profile = { }
+dropdown_icon = { }
+dropdown_border = { }
+dropdown_item = { }
+dropdown_selected = { fg = "{{colors.primary.default.hex}}", add_modifier = "REVERSED" }
+dropdown_more = { fg = "DarkGray" }
+help_border = { }
+help_item = { }
+help_more = { fg = "DarkGray" }

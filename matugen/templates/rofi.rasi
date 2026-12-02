@@ -1,0 +1,100 @@
+configuration {
+    modi:                       "drun,run,filebrowser";
+    font:                       "Inter 12";
+    sort:                       false;
+    disable-history:            true;
+    drun-display-format:        "{name}";
+}
+
+* {
+    bg-main:                    #15151580;
+    bg-selected:                #19191980;
+    fg:                         #C4C4C4ff;
+    transparent:                transparent;
+    separatorcolor:		          transparent;
+}
+
+window {
+    transparency:               "real";
+    location:                   center;
+    anchor:                     center;
+    width:                      450px;
+    x-offset:                   0px;
+    y-offset:                   0px;
+    background-color:           @bg-main;
+    border:                     2px;
+    border-color:               {{colors.primary.default.hex}};
+    border-radius:              12px;
+    padding:                    15px;
+}
+
+mainbox {
+    background-color:           @transparent;
+    children:                   [ "inputbar", "listview" ];
+    spacing:                    10px;
+}
+
+inputbar {
+    background-color:           @transparent;
+    children:                   [ "entry" ];
+}
+
+entry {
+    background-color:           #20202080;
+    cursor:                     text;
+    cursor-color:               {{colors.primary.default.hex}};
+    cursor-width:               2px;
+    text-color:                 @fg;
+    placeholder:                "Who need search anyway...";
+    placeholder-color:          #c4c4c480;
+    padding:                    10px 15px;
+    border-radius:              8px;
+}
+
+listview {
+    background-color:           @transparent;
+    columns:                    1;
+    lines:                      8;
+    spacing:                    5px;
+    cycle:                      true;
+    dynamic:                    true;
+    scrollbar:                  false;
+    separator-style: 		        "none";
+}
+
+element {
+    background-color:           @transparent;
+    text-color:                 @fg;
+    padding:                    8px 12px;
+    border-radius:              6px;
+    spacing:                    10px;
+}
+
+element normal.normal {
+    background-color: @transparent;
+    text-color: @foreground;
+}
+
+element alternate.normal {
+    background-color: @transparent;
+    text-color: @foreground;
+}
+
+element selected.normal {
+    background-color:           @bg-selected;
+    text-color:                 #C4C4C4;
+    border:                     2px;
+    border-color:               {{colors.primary.default.hex}};
+    border-radius:              6px;
+}
+
+element-text {
+    background-color:           @transparent;
+    text-color:                 #C4C4C4;
+    vertical-align:             0.5;
+}
+
+element-icon {
+    background-color:           @transparent;
+    size:                       24px;
+}

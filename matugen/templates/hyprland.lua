@@ -1,0 +1,8 @@
+return {
+  primary = "rgb({{colors.primary.default.hex_stripped}})",
+  on_primary = "rgb({{colors.on_primary.default.hex_stripped}})",
+  surface = "rgb({{colors.surface.default.hex_stripped}})",
+  surface_container = "rgb({{colors.surface_container.default.hex_stripped}})",
+  on_surface = "rgb({{colors.on_surface.default.hex_stripped}})",
+  outline = "rgb({{colors.outline.default.hex_stripped}})",
+}
