@@ -3,159 +3,135 @@
   "position": "top",
   "spacing": 0,
   "height": 26,
-  "margin-top": 14,
-  "margin-left": 300,
-  "margin-right": 300,
-  "margin-bottom": -8,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "margin-bottom": 0,
   "exclusive": true,
   "gtk-layer-shell": true,
 
   "modules-left": [
-    "hyprland/workspaces",
-    "hyprland/window"
+    "custom/user",
+    "ext/workspaces",
+    "mango/window"
   ],
+
   "modules-center": [
-    "memory",
-    "power-profiles-daemon"
-    ],
-    "modules-right": [
-      "custom/nowplaying",
-      "tray",
-      "network",
-      "pulseaudio",
-      "backlight",
-      "battery",
-      "clock"
-    ],
+    "clock"
+  ],
 
-    // --- Modul ---
-    "hyprland/workspaces": {
-      "disable-scroll": true,
-      "all-outputs": true,
-      "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({workspace=\"e+1\"})' ",
-      "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({workspace=\"e-1\"})' ",
-      "format": "{icon}",
-      "tooltip": false,
-      "format-icons": {
-        "Windows": "W",
-        "Gaming": "G",
-        "1": "1",
-        "2": "2",
-        "3": "3",
-        "4": "4"
-      }
-    },
+  "modules-right": [
+    "custom/nowplaying",
+    "tray",
+    "network",
+    "pulseaudio",
+    "backlight",
+    "battery"
+  ],
 
-    "hyprland/window": {
-      "format": "{title}",
-      "max-length": 100,
-      "icon": true,
-      "icon-size": 18,
-      "separate-outputs": true,
-      "tooltip": true,
-      "rewrite": {
-        "": "Arch Linux"
-      }
-    },
+  // --- Modul ---
 
-    "clock": {
-      "format": "{:%H:%M} ",
-      "tooltip": false
-    },
+  "custom/user": {
+    "format": "Arch btw",
+    "tooltip": false
+  },
 
-    "memory": {
-      "format": "󰍛  {used:0.1f} GB / {total:0.1f} GB",
-      "on-click": "kitty -e btop",
-      "tooltip": false
-    },
-
-    "network": {
-      "format": "󰤮",
-      "format-wifi": "{icon}",
-      "format-icons": [
-        "󰤯",
-        "󰤟",
-        "󰤢",
-        "󰤥",
-        "󰤨"
-        ],
-        "format-disconnected": "󰤮",
-        "format-disabled": "󰤮",
-        "on-click": "kitty --class impala -e impala",
-        "tooltip": true,
-        "tooltip-format": "connected to {essid}"
-    },
-
-    "backlight": {
-      "format": "{icon}  {percent}%",
-      "format-icons": ["󰃞 ", "󰃟 ", "󰃠 "],
-      "on-click": "",
-      "on-scroll-up": "brightnessctl set 1%+",
-      "on-scroll-down": "brightnessctl set 1%-",
-      "tooltip": false
-    },
-
-    "pulseaudio": {
-      "format": "{icon}  {volume}%",
-      "format-muted": "󰝟  Muted",
-      "format-icons": {
-        "headphone": "󰋋 ",
-        "hands-free": "󰋋 ",
-        "headset": "󰋋 ",
-        "phone": "󰏲",
-        "portable": "󰏲",
-        "car": "󰆋",
-        "default": ["󰕿 ", "󰖀 ", "󰕾 "]
-      },
-      "on-click": "kitty --class wiremix -e wiremix",
-      "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
-      "on-scroll-down": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%-",
-      "tooltip": false
-    },
-
-    "battery": {
-      "states": {
-        "warning": 30,
-        "critical": 15
-      },
-      "format": "{icon} {capacity}%",
-      "format-full": "",
-      "format-plugged": "",
-      "format-charging": "",
-      "format-not-charging": "",
-      "format-icons": [
-        "󰁺",
-        "󰁻",
-        "󰁼",
-        "󰁽",
-        "󰁾",
-        "󰁿",
-        "󰂀",
-        "󰂁",
-        "󰂂",
-        "󰁹"
-      ]
-    },
-
-
-    "power-profiles-daemon": {
-      "format": "{icon}",
-      "tooltip-format": "{profile}",
-      "tooltip": true,
-      "format-icons": {
-        "performance": "",
-        "balanced": " ",
-        "power-saver": " "
-      }
-    },
-
-    "custom/nowplaying": {
-      "format": "󰝚  {} ",
-      "return-type": "json",
-      "max-length": 100,
-      "exec": "playerctl -a metadata --format '{\"text\": \"{{markup_escape(title)}}\", \"alt\": \"{{status}}\", \"class\": \"{{status}}\"}' -F",
-      "on-click": "playerctl play-pause",
-      "on-scroll-up": "playerctl next",
-      "on-scroll-down": "playerctl previous"
+  "ext/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "warp-on-scroll": false,
+    "format": "{name}",
+    "persistent-workspaces": {
+      "*": 9
     }
+  },
+
+
+  "mango/window": {
+    "format": "{title}",
+    "max-length": 35,
+    "separate-outputs": true,
+    "tooltip": true
+  },
+
+  "clock": {
+    "format": "{:%H:%M} ",
+    "tooltip": false
+  },
+
+  "network": {
+    "format": "󰤮",
+    "format-wifi": "{icon}",
+    "format-icons": [
+      "󰤟",
+      "󰤢",
+      "󰤨"
+    ],
+    "format-disconnected": "󰤮",
+    "format-disabled": "󰤮",
+    "on-click": "kitty --class impala -e impala",
+    "tooltip": true,
+    "tooltip-format": "connected to {essid}"
+  },
+
+  "backlight": {
+    "format": "{icon}",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "on-click": "",
+    "on-scroll-up": "brightnessctl set 1%+",
+    "on-scroll-down": "brightnessctl set 1%-",
+    "tooltip": true,
+    "tooltip-format": "{percent}%"
+  },
+
+  "pulseaudio": {
+    "format": "{icon}",
+    "format-muted": "󰖁",
+    "states": {
+      "zero": 0
+    },
+    "format-zero": "󰖁",
+    "format-icons": {
+      "default": ["", ""]
+    },
+    "on-click": "kitty --class wiremix -e wiremix",
+    "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%-",
+    "tooltip": true,
+    "tooltip-format": "{volume}%"
+  },
+
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-full": "",
+    "format-plugged": "",
+    "format-charging": "",
+    "format-not-charging": "",
+    "format-icons": [
+      "󰁺",
+      "󰁻",
+      "󰁼",
+      "󰁽",
+      "󰁾",
+      "󰁿",
+      "󰂀",
+      "󰂁",
+      "󰂂",
+      "󰁹"
+    ]
+  },
+
+  "custom/nowplaying": {
+    "format": "󰝚  {}",
+    "return-type": "json",
+    "max-length": 36,
+    "exec": "playerctl -a metadata --format '{\"text\": \"{{markup_escape(title)}}\", \"alt\": \"{{status}}\", \"class\": \"{{status}}\"}' -F",
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
+  }
 }
