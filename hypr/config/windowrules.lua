@@ -54,10 +54,20 @@ hl.window_rule({
 })
 
 -- Games
-hl.window_rule({ match = { class = "^(steam_app_faugus.*)$"},
+hl.window_rule({
+  match = { class = "^(steam_app_faugus.*)$"},
   fullscreen = true,
-  float = false,
   workspace = gamingWorkspace
+})
+
+-- Modal/Dialog pop up from .exe
+hl.window_rule({
+  match = {
+    class = "^(steam_app_faugus.*)$",
+    title = "^(SKSE Plugin Loader.*|crash|error|warning|alert|exception|fatal|notice)$",
+  },
+  float = true,
+  fullscreen = false,
 })
 
 hl.window_rule({ match = { class = "^(Terraria.bin.x86_64|RimWorldLinux|Minecraft.*|com.mojang.minecraft)$"}, fullscreen = true, workspace = gamingWorkspace })
@@ -130,7 +140,6 @@ hl.window_rule({
   size = { 630, 430 }
 })
 
--- Float Common Modals
 local modalMatches = {
   { title = "^(Open|Authentication Required|Add Folder to Workspace|Choose Files|Save As|Confirm to replace files|File Operation Progress)$" },
   { initial_title = "^(Open File)$" },
