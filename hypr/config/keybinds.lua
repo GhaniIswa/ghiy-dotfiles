@@ -68,4 +68,4 @@ hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl set 10%-"),      
 
 -- Screenshots --
 
-hl.bind(mainMod .. " + S ", hl.dsp.exec_cmd("grim -g \"$(slurp)\" /home/ghani/Pictures/Screenshots/screenshot_$(date +'%Y-%m-%d_%H-%M-%S').png"))
+hl.bind(mainMod .. " + S ", hl.dsp.exec_cmd("grim -g \"$(slurp)\" ~/Pictures/Screenshots/screenshot_$(date +'%Y-%m-%d_%H-%M-%S').png"))
