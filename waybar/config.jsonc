@@ -3,59 +3,93 @@
   "position": "top",
   "spacing": 0,
   "height": 26,
-  "margin-top": 0,
-  "margin-left": 0,
-  "margin-right": 0,
+  "margin-top": 10,
+  "margin-left": 200,
+  "margin-right": 200,
   "margin-bottom": 0,
   "exclusive": true,
   "gtk-layer-shell": true,
 
   "modules-left": [
     "custom/user",
+    "custom/separator",
     "ext/workspaces",
-    "mango/window"
+    "custom/separator",
+    "clock",
+    "custom/separator",
+    "battery",
+    "custom/separator",
+    "temperature",
+    "custom/separator",
+    "custom/nowplaying",
+    "custom/media-separator"
   ],
 
   "modules-center": [
-    "clock"
+    "mango/window"
   ],
 
   "modules-right": [
-    "custom/nowplaying",
+    "custom/separator",
+    "memory",
+    "custom/separator",
+    "disk",
+    "custom/separator",
     "tray",
     "network",
     "pulseaudio",
-    "backlight",
-    "battery"
+    "backlight"
   ],
 
   // --- Modul ---
-
-  "custom/user": {
-    "format": "Arch btw",
-    "tooltip": false
-  },
-
   "ext/workspaces": {
     "disable-scroll": true,
     "all-outputs": true,
     "warp-on-scroll": false,
     "format": "{name}",
+    "on-click": "activate",
     "persistent-workspaces": {
       "*": 9
     }
   },
 
+  "cpu": {
+    "interval": 2,
+    "format": "󰄨 {usage}%"
+  },
+
+  "temperature": {
+    "hwmon-by-name": "k10temp",
+    "input-filename": "temp1_input",
+    "warning-threshold": 75,
+    "critical-threshold": 85,
+    "format": "{icon} {temperatureC}°C",
+    "format-critical": " {temperatureC}°C",
+    "format-icons": ["", "", "", "", ""]
+  },
+
+  "memory": {
+    "format": "  {used:0.1f}GiB / {total:0.1f}GiB",
+    "on-click": "kitty -e btop",
+    "tooltip": false
+  },
+
+  "disk": {
+    "interval": 900,
+    "paths": ["/home"],
+    "format": "  {used} / {total}",
+    "tooltip-format": "{used} used out of {total} on {path} ({percentage_used}%)"
+  },
 
   "mango/window": {
     "format": "{title}",
-    "max-length": 35,
+    "max-length": 30,
     "separate-outputs": true,
     "tooltip": true
   },
 
   "clock": {
-    "format": "{:%H:%M} ",
+    "format": "{:%H:%M}",
     "tooltip": false
   },
 
@@ -107,10 +141,10 @@
       "critical": 15
     },
     "format": "{icon} {capacity}%",
-    "format-full": "",
-    "format-plugged": "",
-    "format-charging": "",
-    "format-not-charging": "",
+    "format-full": " AC",
+    "format-plugged": " Charging",
+    "format-charging": " Charging",
+    "format-not-charging": " AC",
     "format-icons": [
       "󰁺",
       "󰁻",
@@ -125,10 +159,27 @@
     ]
   },
 
+  "custom/user": {
+    "format": "Arch btw",
+    "tooltip": false
+  },
+
+  "custom/separator": {
+    "format": "|",
+    "interval": "once",
+    "tooltip": false
+  },
+
+  "custom/media-separator": {
+    "exec": "playerctl -F status 2>/dev/null | while read -r status; do if [ \"$status\" = \"Playing\" ] || [ \"$status\" = \"Paused\" ]; then echo \"|\"; else echo \"\"; fi; done",
+    "hide-empty-text": true,
+    "tooltip": false
+  },
+
   "custom/nowplaying": {
-    "format": "󰝚  {}",
+    "format": "{}",
     "return-type": "json",
-    "max-length": 36,
+    "max-length": 20,
     "exec": "playerctl -a metadata --format '{\"text\": \"{{markup_escape(title)}}\", \"alt\": \"{{status}}\", \"class\": \"{{status}}\"}' -F",
     "on-click": "playerctl play-pause",
     "on-scroll-up": "playerctl next",
