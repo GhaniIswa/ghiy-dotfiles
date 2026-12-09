@@ -1,4 +1,7 @@
 [config]
+[templates.musictui]
+input_path = "~/.config/matugen/templates/musictui"
+output_path = "~/.config/music-player/config"
 
 [templates.mangowm]
 input_path = "~/.config/matugen/templates/mangowm.conf"
@@ -24,7 +27,7 @@ output_path = "~/.config/wiremix/wiremix.toml"
 input_path = "~/.config/matugen/templates/rofi.rasi"
 output_path = "~/.config/rofi/config.rasi"
 
-[templates.makoe]
+[templates.mako]
 input_path = "~/.config/matugen/templates/mako"
 output_path = "~/.config/mako/config"
 post_hook = "makoctl reload"

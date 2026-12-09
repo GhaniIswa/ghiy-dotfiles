@@ -1,0 +1,6 @@
+border = {{colors.primary.default.hex}}
+title = {{colors.secondary.default.hex}}
+playing = #a6e3a1
+highlight_bg = {{colors.secondary.default.hex}}
+highlight_fg = #000000
+help = #e6e6e6
