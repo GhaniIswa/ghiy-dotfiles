@@ -145,6 +145,7 @@ box:hover > #custom-nowplaying,
 
 #tray {
   padding: 0px;
+  margin-left: 6px;
 }
 
 #tray > .passive {
