@@ -9,17 +9,16 @@ width=270
 height=120
 margin=22
 padding=12
-default-timeout=4000
 max-visible=3
 layer=overlay
 
 [urgency=low]
-border-color=#7f63a8
-default-timeout=2500
+border-color={{colors.secondary.default.hex}}
+default-timeout=3000
 
 [urgency=normal]
 border-color={{colors.primary.default.hex}}
-default-timeout=5000
+default-timeout=10000
 
 [urgency=critical]
 border-color=#f38ba8
