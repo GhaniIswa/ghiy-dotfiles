@@ -1,0 +1,22 @@
+[input.keyboard]
+numlock_toggle = true
+
+[input.mouse]
+sensitivity = -0.1
+
+[input.touchpad]
+scroll_factor = 1
+
+[input.cursor]
+hide_when_typing = true
+hide_timeout_ms = 5000
+
+[input.focus]
+follows_mouse = "sloppy"
+hover_raises = false
+hover_raise_delay_ms = 500
+refocus_raises = false
+
+[input.touchpad.gestures.four_finger]
+up = "overview"
+down = "overview_spread"

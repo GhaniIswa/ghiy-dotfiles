@@ -10,7 +10,6 @@ opt.shiftwidth = 2
 opt.softtabstop = 2
 opt.expandtab = true
 opt.smartindent = true
-opt.guicursor = "a:ver25"
 opt.wrap = true
 opt.breakindent = true
 opt.linebreak = true

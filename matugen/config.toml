@@ -3,17 +3,9 @@
 input_path = "~/.config/matugen/templates/musictui"
 output_path = "~/.config/music-player/config"
 
-[templates.mangowm]
-input_path = "~/.config/matugen/templates/mangowm.conf"
-output_path = "~/.config/mango/colors.conf"
-
-[templates.hyprland]
-input_path = "~/.config/matugen/templates/hyprland.lua"
-output_path = "~/.config/hypr/colors.lua"
-
-[templates.yazi]
-input_path = "~/.config/matugen/templates/yazi.toml"
-output_path = "~/.config/yazi/theme.toml"
+[templates.foot]
+input_path = "~/.config/matugen/templates/foot.ini"
+output_path = "~/.config/foot/themes/matugen.ini"
 
 [templates.impala]
 input_path = "~/.config/matugen/templates/impala.toml"
@@ -22,12 +14,3 @@ output_path = "~/.config/impala/config.toml"
 [templates.wiremix]
 input_path = "~/.config/matugen/templates/wiremix.toml"
 output_path = "~/.config/wiremix/wiremix.toml"
-
-[templates.rofi]
-input_path = "~/.config/matugen/templates/rofi.rasi"
-output_path = "~/.config/rofi/config.rasi"
-
-[templates.mako]
-input_path = "~/.config/matugen/templates/mako"
-output_path = "~/.config/mako/config"
-post_hook = "makoctl reload"

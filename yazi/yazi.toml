@@ -23,6 +23,7 @@ prepend_rules = [
     { mime = "application/json", use = "edit" },
     { mime = "application/x-lua", use = "edit" },
     { mime = "application/toml", use = "edit" },
+    { mime = "application/octet-stream", use = "edit" },
 ]
 
 [[plugin.prepend_fetchers]]
